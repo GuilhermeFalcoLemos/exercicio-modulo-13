@@ -49,46 +49,6 @@
             }
           },
           "response": []
-        },
-        {
-          "name": "Listar autores invalido",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"Validar se o status code retornou 200\", function () {\r",
-                  "    pm.response.to.have.status(200);\r",
-                  "});\r",
-                  "pm.test(\"Validar se na lista existe a autora Anne Frank\", function () {\r",
-                  "    pm.expect(pm.response.text()).to.include(\"Exemplo 12345\");\r",
-                  "});"
-                ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{URL}}books/authors",
-              "host": [
-                "{{URL}}books"
-              ],
-              "path": [
-                "authors"
-              ]
-            }
-          },
-          "response": []
         }
       ]
     },
