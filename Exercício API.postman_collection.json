@@ -1,0 +1,387 @@
+{
+  "info": {
+    "_postman_id": "30ab8544-5e5b-44f2-af53-0f806bdf664c",
+    "name": "Exercício API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "4276182",
+    "_collection_link": "https://go.postman.co/collection/4276182-30ab8544-5e5b-44f2-af53-0f806bdf664c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Autores",
+      "item": [
+        {
+          "name": "Listar autores disponíveis",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar se o status code retornou 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Validar se na lista existe a autora Anne Frank\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Anne Frank\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}books/authors",
+              "host": [
+                "{{URL}}books"
+              ],
+              "path": [
+                "authors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar autores invalido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar se o status code retornou 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Validar se na lista existe a autora Anne Frank\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Exemplo 12345\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}books/authors",
+              "host": [
+                "{{URL}}books"
+              ],
+              "path": [
+                "authors"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const tokenGerado = pm.response.json().token\r",
+                  "\r",
+                  "pm.environment.set(\"token\", tokenGerado);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin@biblioteca.com\",\r\n  \"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}login",
+              "host": [
+                "{{URL}}login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Livros",
+      "item": [
+        {
+          "name": "Cadastrar novo livro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar se o status code retornou 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "pm.test(\"Validar se o livro foi cadastrado\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro criado com sucesso.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Lady Killers: Assassinas em Série\",\r\n  \"author\": \"Tori Telfer \",\r\n  \"description\": \"Lady Killers: Assassinas em Série faz parte da coleção Crime Scene® : histórias reais, de assassinos reais, indicadas para quem tem o espírito investigador. Entre os títulos da coleção estão Casos de Família e Arquivos Serial Killers, de Ilana Casoy, e o best-seller Serial Killers: Anatomia do Mal, de Harold Schechter. O livro de Tori Telfer , ilustrado pela artista salvadorenha Jennifer Dahbura e complementado com uma rica pesquisa de imagens, se junta a estas grandes fontes de estudo para alimentar a mente dos darksiders mais curiosos.\",\r\n  \"category\": \"Crime Scene\",\r\n  \"isbn\": \"8594541473\",\r\n  \"editor\": \"Darkside Books - Crime Scene\",\r\n  \"language\": \"Português\",\r\n  \"publication_year\": 2019,\r\n  \"pages\": 384,\r\n  \"format\": \"Físico\",\r\n  \"total_copies\": 4,\r\n  \"available_copies\": 4\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}books",
+              "host": [
+                "{{URL}}books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar livro já existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar se o status code retornou 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "pm.test(\"Validar se retornou aviso de livro já existe\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Já existe um livro com este título e autor.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Lady Killers: Assassinas em Série\",\r\n  \"author\": \"Tori Telfer \",\r\n  \"description\": \"Lady Killers: Assassinas em Série faz parte da coleção Crime Scene® : histórias reais, de assassinos reais, indicadas para quem tem o espírito investigador. Entre os títulos da coleção estão Casos de Família e Arquivos Serial Killers, de Ilana Casoy, e o best-seller Serial Killers: Anatomia do Mal, de Harold Schechter. O livro de Tori Telfer , ilustrado pela artista salvadorenha Jennifer Dahbura e complementado com uma rica pesquisa de imagens, se junta a estas grandes fontes de estudo para alimentar a mente dos darksiders mais curiosos.\",\r\n  \"category\": \"Crime Scene\",\r\n  \"isbn\": \"8594541473\",\r\n  \"editor\": \"Darkside Books - Crime Scene\",\r\n  \"language\": \"Português\",\r\n  \"publication_year\": 2019,\r\n  \"pages\": 384,\r\n  \"format\": \"Físico\",\r\n  \"total_copies\": 4,\r\n  \"available_copies\": 4\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}books",
+              "host": [
+                "{{URL}}books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Livro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Exibir mensagem de alterado com sucesso\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro atualizado com sucesso.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhZG1pbkBiaWJsaW90ZWNhLmNvbSIsImlzQWRtaW4iOnRydWUsImlhdCI6MTc3ODc4NDM0NSwiZXhwIjoxNzc4ODEzMTQ1fQ.ZZco1IVxzx5cWAc9bHS8mM0unDqs0xtkBkfwHT7Ej0w"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Nome livro atualizado\",\n  \"author\": \"Autor Atualizado\",\n  \"description\": \"Descrição atualizada do livro\",\n  \"category\": \"Categoria atualizada\",\n  \"editor\": \"Editora Atualizada\",\n  \"language\": \"Português\",\n  \"publication_year\": 2000,\n  \"pages\": 300,\n  \"format\": \"Físico\",\n  \"total_copies\": 10,\n  \"available_copies\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}books/25",
+              "host": [
+                "{{URL}}books"
+              ],
+              "path": [
+                "25"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Livro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar se o status code retornou 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"mensagem de Livro removido com sucesso\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro removido com sucesso\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhZG1pbkBiaWJsaW90ZWNhLmNvbSIsImlzQWRtaW4iOnRydWUsImlhdCI6MTc3ODc4NDM0NSwiZXhwIjoxNzc4ODEzMTQ1fQ.ZZco1IVxzx5cWAc9bHS8mM0unDqs0xtkBkfwHT7Ej0w"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}books/5",
+              "host": [
+                "{{URL}}books"
+              ],
+              "path": [
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastro com campo obrigatório ausente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar status code 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validar mensagem de campo obrigatório\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"title\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"author\": \"Aluísio Azevedo\",\r\n  \"description\": \"Romance naturalista\",\r\n  \"category\": \"Literatura Brasileira\",\r\n  \"isbn\": \"978-85-260-1320-6\",\r\n  \"editor\": \"Editora Ática\",\r\n  \"language\": \"Português\",\r\n  \"publication_year\": 1890,\r\n  \"pages\": 312,\r\n  \"format\": \"Físico\",\r\n  \"total_copies\": 4,\r\n  \"available_copies\": 4\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}books",
+              "host": [
+                "{{URL}}books"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
